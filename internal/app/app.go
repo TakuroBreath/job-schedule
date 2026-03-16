@@ -13,14 +13,16 @@ import (
 )
 
 type App struct {
-	Port   string
-	Server *server.Server
+	Port       string
+	Server     *server.Server
+	gRPCServer *grpc.Server
 }
 
 func NewApp(port string) *App {
 	return &App{
-		Port:   port,
-		Server: server.NewServer(),
+		Port:       port,
+		Server:     server.NewServer(),
+		gRPCServer: grpc.NewServer(),
 	}
 }
 
@@ -31,16 +33,20 @@ func (a *App) Run(ctx context.Context) error {
 		return fmt.Errorf("failed to listen: %w", err)
 	}
 
-	gRPCServer := grpc.NewServer()
-
-	reflection.Register(gRPCServer)
+	reflection.Register(a.gRPCServer)
 
 	slog.Info("Starting gRPC server...")
 
-	api.RegisterTasksServer(gRPCServer, a.Server)
-	if err := gRPCServer.Serve(l); err != nil {
+	api.RegisterTasksServer(a.gRPCServer, a.Server)
+	if err := a.gRPCServer.Serve(l); err != nil {
 		return fmt.Errorf("failed to serve: %w", err)
 	}
 
 	return nil
+}
+
+func (a *App) Stop() {
+	slog.Info("Stopping app...")
+
+	a.gRPCServer.GracefulStop()
 }
