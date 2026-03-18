@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	a := app.NewApp(":8080")
+	a := app.NewApp(":50051")
 
 	go func() {
 		_ = a.Run(context.Background())

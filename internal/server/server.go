@@ -9,12 +9,10 @@ import (
 	"sync/atomic"
 
 	"github.com/TakuroBreath/job-schedule/api"
-	"github.com/nats-io/nats.go"
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 type Server struct {
-	nc *nats.Conn
 	m  map[int32]*api.Task
 	mu sync.Mutex
 	id atomic.Int32
@@ -22,13 +20,8 @@ type Server struct {
 }
 
 func NewServer() *Server {
-	conn, err := nats.Connect(nats.DefaultURL)
-	if err != nil {
-		panic(err)
-	}
 	m := make(map[int32]*api.Task)
 	return &Server{
-		nc: conn,
 		m:  m,
 		id: atomic.Int32{},
 	}
@@ -57,10 +50,6 @@ func (s *Server) Create(ctx context.Context, in *api.CreateTaskRequest) (*api.Cr
 	slog.Info(fmt.Sprintf("Create task: %s", m))
 
 	s.store(id, &api.Task{Id: id, Status: "Created"})
-
-	if err := s.nc.Publish(ch, m); err != nil {
-		return nil, err
-	}
 
 	return &api.CreateTaskResponse{Id: id}, nil
 }

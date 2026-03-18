@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option go_package = "./api";
+
+service broker {
+    rpc Tasks(stream Payload) returns (stream Answer);
+}
+
+message Payload {
+  COMMAND cmd = 1;
+  string data = 2;
+}
+
+message Answer {
+  STATUS status = 1;
+  string data = 2;
+}
+
+enum COMMAND {
+  CREATE = 0;
+  GET = 1;
+}
+
+enum STATUS {
+  IN_PROGRESS = 0;
+  DONE = 1;
+  FAILED = 2;
+}
