@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v6.32.1
-// source: api/broker.proto
+// source: api/broker/broker.proto
 
-package api
+package broker
 
 import (
 	context "context"
@@ -111,5 +111,5 @@ var Broker_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 	},
-	Metadata: "api/broker.proto",
+	Metadata: "api/broker/broker.proto",
 }

@@ -2,9 +2,9 @@
 // versions:
 // 	protoc-gen-go v1.36.10
 // 	protoc        v6.32.1
-// source: api/broker.proto
+// source: api/broker/broker.proto
 
-package api
+package broker
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -51,11 +51,11 @@ func (x COMMAND) String() string {
 }
 
 func (COMMAND) Descriptor() protoreflect.EnumDescriptor {
-	return file_api_broker_proto_enumTypes[0].Descriptor()
+	return file_api_broker_broker_proto_enumTypes[0].Descriptor()
 }
 
 func (COMMAND) Type() protoreflect.EnumType {
-	return &file_api_broker_proto_enumTypes[0]
+	return &file_api_broker_broker_proto_enumTypes[0]
 }
 
 func (x COMMAND) Number() protoreflect.EnumNumber {
@@ -64,7 +64,7 @@ func (x COMMAND) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use COMMAND.Descriptor instead.
 func (COMMAND) EnumDescriptor() ([]byte, []int) {
-	return file_api_broker_proto_rawDescGZIP(), []int{0}
+	return file_api_broker_broker_proto_rawDescGZIP(), []int{0}
 }
 
 type STATUS int32
@@ -100,11 +100,11 @@ func (x STATUS) String() string {
 }
 
 func (STATUS) Descriptor() protoreflect.EnumDescriptor {
-	return file_api_broker_proto_enumTypes[1].Descriptor()
+	return file_api_broker_broker_proto_enumTypes[1].Descriptor()
 }
 
 func (STATUS) Type() protoreflect.EnumType {
-	return &file_api_broker_proto_enumTypes[1]
+	return &file_api_broker_broker_proto_enumTypes[1]
 }
 
 func (x STATUS) Number() protoreflect.EnumNumber {
@@ -113,7 +113,7 @@ func (x STATUS) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use STATUS.Descriptor instead.
 func (STATUS) EnumDescriptor() ([]byte, []int) {
-	return file_api_broker_proto_rawDescGZIP(), []int{1}
+	return file_api_broker_broker_proto_rawDescGZIP(), []int{1}
 }
 
 type Payload struct {
@@ -126,7 +126,7 @@ type Payload struct {
 
 func (x *Payload) Reset() {
 	*x = Payload{}
-	mi := &file_api_broker_proto_msgTypes[0]
+	mi := &file_api_broker_broker_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -138,7 +138,7 @@ func (x *Payload) String() string {
 func (*Payload) ProtoMessage() {}
 
 func (x *Payload) ProtoReflect() protoreflect.Message {
-	mi := &file_api_broker_proto_msgTypes[0]
+	mi := &file_api_broker_broker_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -151,7 +151,7 @@ func (x *Payload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Payload.ProtoReflect.Descriptor instead.
 func (*Payload) Descriptor() ([]byte, []int) {
-	return file_api_broker_proto_rawDescGZIP(), []int{0}
+	return file_api_broker_broker_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Payload) GetCmd() COMMAND {
@@ -178,7 +178,7 @@ type Answer struct {
 
 func (x *Answer) Reset() {
 	*x = Answer{}
-	mi := &file_api_broker_proto_msgTypes[1]
+	mi := &file_api_broker_broker_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -190,7 +190,7 @@ func (x *Answer) String() string {
 func (*Answer) ProtoMessage() {}
 
 func (x *Answer) ProtoReflect() protoreflect.Message {
-	mi := &file_api_broker_proto_msgTypes[1]
+	mi := &file_api_broker_broker_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -203,7 +203,7 @@ func (x *Answer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Answer.ProtoReflect.Descriptor instead.
 func (*Answer) Descriptor() ([]byte, []int) {
-	return file_api_broker_proto_rawDescGZIP(), []int{1}
+	return file_api_broker_broker_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Answer) GetStatus() STATUS {
@@ -220,11 +220,11 @@ func (x *Answer) GetData() string {
 	return ""
 }
 
-var File_api_broker_proto protoreflect.FileDescriptor
+var File_api_broker_broker_proto protoreflect.FileDescriptor
 
-const file_api_broker_proto_rawDesc = "" +
+const file_api_broker_broker_proto_rawDesc = "" +
 	"\n" +
-	"\x10api/broker.proto\"9\n" +
+	"\x17api/broker/broker.proto\"9\n" +
 	"\aPayload\x12\x1a\n" +
 	"\x03cmd\x18\x01 \x01(\x0e2\b.COMMANDR\x03cmd\x12\x12\n" +
 	"\x04data\x18\x02 \x01(\tR\x04data\"=\n" +
@@ -241,29 +241,29 @@ const file_api_broker_proto_rawDesc = "" +
 	"\n" +
 	"\x06FAILED\x10\x022(\n" +
 	"\x06broker\x12\x1e\n" +
-	"\x05Tasks\x12\b.Payload\x1a\a.Answer(\x010\x01B\aZ\x05./apib\x06proto3"
+	"\x05Tasks\x12\b.Payload\x1a\a.Answer(\x010\x01B\x0eZ\f./api/brokerb\x06proto3"
 
 var (
-	file_api_broker_proto_rawDescOnce sync.Once
-	file_api_broker_proto_rawDescData []byte
+	file_api_broker_broker_proto_rawDescOnce sync.Once
+	file_api_broker_broker_proto_rawDescData []byte
 )
 
-func file_api_broker_proto_rawDescGZIP() []byte {
-	file_api_broker_proto_rawDescOnce.Do(func() {
-		file_api_broker_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_api_broker_proto_rawDesc), len(file_api_broker_proto_rawDesc)))
+func file_api_broker_broker_proto_rawDescGZIP() []byte {
+	file_api_broker_broker_proto_rawDescOnce.Do(func() {
+		file_api_broker_broker_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_api_broker_broker_proto_rawDesc), len(file_api_broker_broker_proto_rawDesc)))
 	})
-	return file_api_broker_proto_rawDescData
+	return file_api_broker_broker_proto_rawDescData
 }
 
-var file_api_broker_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_api_broker_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_api_broker_proto_goTypes = []any{
+var file_api_broker_broker_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_api_broker_broker_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_api_broker_broker_proto_goTypes = []any{
 	(COMMAND)(0),    // 0: COMMAND
 	(STATUS)(0),     // 1: STATUS
 	(*Payload)(nil), // 2: Payload
 	(*Answer)(nil),  // 3: Answer
 }
-var file_api_broker_proto_depIdxs = []int32{
+var file_api_broker_broker_proto_depIdxs = []int32{
 	0, // 0: Payload.cmd:type_name -> COMMAND
 	1, // 1: Answer.status:type_name -> STATUS
 	2, // 2: broker.Tasks:input_type -> Payload
@@ -275,27 +275,27 @@ var file_api_broker_proto_depIdxs = []int32{
 	0, // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_api_broker_proto_init() }
-func file_api_broker_proto_init() {
-	if File_api_broker_proto != nil {
+func init() { file_api_broker_broker_proto_init() }
+func file_api_broker_broker_proto_init() {
+	if File_api_broker_broker_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_broker_proto_rawDesc), len(file_api_broker_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_broker_broker_proto_rawDesc), len(file_api_broker_broker_proto_rawDesc)),
 			NumEnums:      2,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_api_broker_proto_goTypes,
-		DependencyIndexes: file_api_broker_proto_depIdxs,
-		EnumInfos:         file_api_broker_proto_enumTypes,
-		MessageInfos:      file_api_broker_proto_msgTypes,
+		GoTypes:           file_api_broker_broker_proto_goTypes,
+		DependencyIndexes: file_api_broker_broker_proto_depIdxs,
+		EnumInfos:         file_api_broker_broker_proto_enumTypes,
+		MessageInfos:      file_api_broker_broker_proto_msgTypes,
 	}.Build()
-	File_api_broker_proto = out.File
-	file_api_broker_proto_goTypes = nil
-	file_api_broker_proto_depIdxs = nil
+	File_api_broker_broker_proto = out.File
+	file_api_broker_broker_proto_goTypes = nil
+	file_api_broker_broker_proto_depIdxs = nil
 }

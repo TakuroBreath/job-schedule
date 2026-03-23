@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option go_package = "./api";
+option go_package = "./api/broker";
 
 service broker {
     rpc Tasks(stream Payload) returns (stream Answer);

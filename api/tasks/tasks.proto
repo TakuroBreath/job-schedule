@@ -2,7 +2,7 @@ syntax = "proto3";
 
 import "google/protobuf/empty.proto";
 
-option go_package = "./api";
+option go_package = "./api/tasks";
 
 service tasks {
   rpc Create(CreateTaskRequest) returns (CreateTaskResponse);
